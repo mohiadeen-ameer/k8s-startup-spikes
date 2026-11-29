@@ -1,0 +1,5 @@
+NAME                           STATUS                     ROLES           AGE     VERSION
+startup-spikes-control-plane   Ready                      control-plane   8m4s    v1.34.3
+startup-spikes-worker          Ready,SchedulingDisabled   <none>          7m55s   v1.34.3
+startup-spikes-worker2         Ready,SchedulingDisabled   <none>          7m55s   v1.34.3
+startup-spikes-worker3         Ready,SchedulingDisabled   <none>          7m55s   v1.34.3

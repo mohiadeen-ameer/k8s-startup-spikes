@@ -1,0 +1,11 @@
+[18:38:50] resoglide: reconcile loop running
+[18:41:49] inflator: placeholder default/springboot-app-cb664f476-9sdcx-resoglide requests={'memory': '1536Mi', 'cpu': '375m'}
+[18:41:49] inflator: placeholder default/springboot-app-cb664f476-xrzn5-resoglide requests={'memory': '1536Mi', 'cpu': '375m'}
+[18:41:51] inflator: bind call raised ValidationError (verifying result)
+[18:41:51] inflator: bound default/springboot-app-cb664f476-9sdcx -> node startup-spikes-worker2
+[18:41:51] inflator: bind call raised ValidationError (verifying result)
+[18:41:51] inflator: bound default/springboot-app-cb664f476-xrzn5 -> node startup-spikes-worker3
+[18:42:53] deflator: default/springboot-app-cb664f476-9sdcx Ready, settling 20s ...
+[18:42:55] deflator: default/springboot-app-cb664f476-xrzn5 Ready, settling 20s ...
+[18:43:13] deflator: released placeholder default/springboot-app-cb664f476-9sdcx-resoglide
+[18:43:16] deflator: released placeholder default/springboot-app-cb664f476-xrzn5-resoglide

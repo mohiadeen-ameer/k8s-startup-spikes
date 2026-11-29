@@ -1,0 +1,57 @@
+# Faithful ResoGlide workload: same app, with startup-peak reservation.
+# Workload request = 2Gi (runtime); startup peak = 3.5Gi; delta = 1.5Gi (75%).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springboot-app
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: springboot-app
+  template:
+    metadata:
+      labels:
+        app: springboot-app
+        resoglide.example.com/enabled: "true"
+      annotations:
+        resoglide.example.com/startup-resource: "memory=1536Mi,cpu=375m"
+    spec:
+      schedulerName: resoglide
+      schedulingGates:
+        - name: resoglide.example.com/resource-ready
+      containers:
+        - name: app
+          image: startup-peak-demo:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: STARTUP_MEMORY_MIB
+              value: "3584"
+            - name: STARTUP_SECONDS
+              value: "40"
+            - name: STEADY_MEMORY_MIB
+              value: "2048"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "2Gi"
+            limits:
+              cpu: "1000m"
+          readinessProbe:
+            exec:
+              command: ["test", "-f", "/tmp/ready"]
+            initialDelaySeconds: 60
+            periodSeconds: 5
+            failureThreshold: 10
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: springboot-app-pdb
+  namespace: default
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      app: springboot-app

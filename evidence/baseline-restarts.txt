@@ -1,0 +1,2 @@
+springboot-app-5b8568f77f-4gwgk: restarts=3 lastState={'terminated': {'containerID': 'containerd://1bdead71ff0397d7778f55a26e3f08c2bbff0eb9d548ff683c132ff2565165c7', 'exitCode': 137, 'finishedAt': '2026-11-29T00:40:04Z', 'reason': 'OOMKilled', 'startedAt': '2026-11-29T00:39:35Z'}}
+springboot-app-5b8568f77f-ljxhx: restarts=4 lastState={'terminated': {'containerID': 'containerd://0dccd108e0105b27b46b0a1eaf63a1663eb58f0667203b8385374d960ae3cd6d', 'exitCode': 137, 'finishedAt': '2026-11-29T00:41:16Z', 'reason': 'OOMKilled', 'startedAt': '2026-11-29T00:41:15Z'}}

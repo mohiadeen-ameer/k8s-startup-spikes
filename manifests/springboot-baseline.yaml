@@ -1,0 +1,41 @@
+# Faithful baseline: NO startup-peak reservation.
+# Workload: 2 replicas, request 500m CPU / 2Gi memory (runtime request).
+# The container actually needs 3.5Gi during startup (peak), then settles to 2Gi.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: springboot-app
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: springboot-app
+  template:
+    metadata:
+      labels:
+        app: springboot-app
+    spec:
+      containers:
+        - name: app
+          image: startup-peak-demo:latest
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: STARTUP_MEMORY_MIB
+              value: "3584"
+            - name: STARTUP_SECONDS
+              value: "40"
+            - name: STEADY_MEMORY_MIB
+              value: "2048"
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "2Gi"
+            limits:
+              cpu: "1000m"
+          readinessProbe:
+            exec:
+              command: ["test", "-f", "/tmp/ready"]
+            initialDelaySeconds: 60
+            periodSeconds: 5
+            failureThreshold: 10

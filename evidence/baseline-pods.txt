@@ -1,0 +1,3 @@
+NAME                              READY   STATUS              RESTARTS   AGE   IP       NODE                    NOMINATED NODE   READINESS GATES
+springboot-app-5b8568f77f-4gwgk   0/1     ContainerCreating   0          0s    <none>   startup-spikes-worker   <none>           <none>
+springboot-app-5b8568f77f-ljxhx   0/1     ContainerCreating   0          0s    <none>   startup-spikes-worker   <none>           <none>

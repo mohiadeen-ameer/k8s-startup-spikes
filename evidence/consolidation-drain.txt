@@ -1,0 +1,5 @@
+node/startup-spikes-worker2 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-kq6q9, kube-system/kube-proxy-hx9ht
+evicting pod default/springboot-app-cb664f476-9sdcx
+pod/springboot-app-cb664f476-9sdcx evicted
+node/startup-spikes-worker2 drained

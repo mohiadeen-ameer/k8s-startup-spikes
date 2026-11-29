@@ -1,0 +1,2 @@
+springboot-app-cb664f476-9sdcx: restarts=0 state=['running']
+springboot-app-cb664f476-xrzn5: restarts=0 state=['running']

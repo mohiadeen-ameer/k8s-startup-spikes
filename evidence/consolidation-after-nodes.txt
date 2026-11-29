@@ -1,0 +1,31 @@
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests    Limits
+  --------           --------    ------
+  cpu                950m (9%)   100m (1%)
+  memory             290Mi (2%)  390Mi (2%)
+  ephemeral-storage  0 (0%)      0 (0%)
+--
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests   Limits
+  --------           --------   ------
+  cpu                100m (5%)  100m (5%)
+  memory             50Mi (1%)  50Mi (1%)
+  ephemeral-storage  0 (0%)     0 (0%)
+--
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests   Limits
+  --------           --------   ------
+  cpu                100m (5%)  100m (5%)
+  memory             50Mi (1%)  50Mi (1%)
+  ephemeral-storage  0 (0%)     0 (0%)
+--
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                600m (30%)    1100m (55%)
+  memory             2098Mi (44%)  50Mi (1%)
+  ephemeral-storage  0 (0%)        0 (0%)

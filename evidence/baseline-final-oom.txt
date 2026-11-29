@@ -1,0 +1,15 @@
+----- describe springboot-app-5b8568f77f-4gwgk -----
+    State:          Running
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+    Restart Count:  3
+  Type     Reason     Age                  From               Message
+----- describe springboot-app-5b8568f77f-ljxhx -----
+    State:          Waiting
+      Reason:       CrashLoopBackOff
+    Last State:     Terminated
+      Reason:       OOMKilled
+      Exit Code:    137
+    Restart Count:  4
+  Type     Reason     Age                  From               Message

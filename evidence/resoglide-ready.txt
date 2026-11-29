@@ -1,0 +1,5 @@
+NAME                                       READY   STATUS    RESTARTS   AGE   IP           NODE                     NOMINATED NODE   READINESS GATES
+springboot-app-cb664f476-9sdcx             1/1     Running   0          75s   10.244.1.3   startup-spikes-worker2   <none>           <none>
+springboot-app-cb664f476-9sdcx-resoglide   1/1     Running   0          75s   10.244.1.2   startup-spikes-worker2   <none>           <none>
+springboot-app-cb664f476-xrzn5             1/1     Running   0          75s   10.244.2.3   startup-spikes-worker3   <none>           <none>
+springboot-app-cb664f476-xrzn5-resoglide   1/1     Running   0          75s   10.244.2.2   startup-spikes-worker3   <none>           <none>

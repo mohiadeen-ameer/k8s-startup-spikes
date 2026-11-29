@@ -1,0 +1,32 @@
+# Fresh local cluster for the startup-spike demo.
+# 1 control-plane + 3 workers. Each worker is capped to 2 vCPU / 4 GiB after
+# creation (a t2.medium-class node), and kubelet is told to reserve 9 GiB so its
+# reported allocatable (~4.6 GiB) matches the real 4 GiB cgroup limit. This makes
+# the scheduler's request accounting consistent with what the kernel will
+# actually enforce when a startup spike oversubscribes a node.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: startup-spikes
+nodes:
+  - role: control-plane
+  - role: worker
+    kubeadmConfigPatches:
+      - |
+        kind: JoinConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            system-reserved: "cpu=8,memory=9Gi"
+  - role: worker
+    kubeadmConfigPatches:
+      - |
+        kind: JoinConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            system-reserved: "cpu=8,memory=9Gi"
+  - role: worker
+    kubeadmConfigPatches:
+      - |
+        kind: JoinConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            system-reserved: "cpu=8,memory=9Gi"
